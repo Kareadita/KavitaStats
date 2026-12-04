@@ -45,7 +45,8 @@ public class HistoricalSnapshotService(DataContextV3 context, IUiStatsCacheServi
                 .CountAsync(s => !s.OptedOut && s.LastModified >= churnStart && s.LastModified < churnEnd),
             OptedOutInstalls = await context.ServerStat.CountAsync(s => s.OptedOut),
             ActiveUsers = await activeInstalls.SelectMany(s => s.Users).CountAsync(),
-            InstallsWithContent = await activeInstalls.CountAsync(s => s.TotalSeries > 0)
+            InstallsWithContent = await activeInstalls.CountAsync(s => s.TotalSeries > 0),
+            KoboSyncInstalls = await activeInstalls.CountAsync(s => s.KoboDeviceCount > 0)
         };
 
         await using var transaction = await context.Database.BeginTransactionAsync();

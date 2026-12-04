@@ -61,6 +61,7 @@ public class StatsV3Controller : BaseApiController
             .Include(s => s.Relationships)
             .Include(s => s.Users)
             .Include(s => s.MediaErrors)
+            .Include(s => s.ClientDeviceTypes)
             .AsSplitQuery()
             .FirstOrDefaultAsync(s => s.InstallId == dto.InstallId);
         
@@ -117,7 +118,24 @@ public class StatsV3Controller : BaseApiController
         existingRecord.UsingRestrictedProfiles = dto.Users.Any(u => u.AgeRestriction.AgeRating != AgeRating.NotApplicable);
         existingRecord.MatchedMetadataEnabled = dto.MatchedMetadataEnabled;
         existingRecord.OidcEnabled = dto.OidcEnabled;
-        
+        existingRecord.KepubifyEnabled = dto.KepubifyEnabled;
+        existingRecord.KepubifySource = dto.KepubifySource;
+        existingRecord.KepubifyOffReason = dto.KepubifyOffReason;
+        existingRecord.KoboDeviceCount = dto.KoboDeviceCount;
+        existingRecord.KoboImageProcessingDisabled = dto.KoboImageProcessingDisabled;
+        existingRecord.KoboDefaultsChanged = dto.KoboDefaultsChanged;
+
+        existingRecord.ClientDeviceTypes ??= new List<ClientDeviceTypeStat>();
+        existingRecord.ClientDeviceTypes.Clear();
+        foreach (var clientTypeDto in dto.ClientDeviceTypes ?? [])
+        {
+            existingRecord.ClientDeviceTypes.Add(new ClientDeviceTypeStat
+            {
+                ClientType = clientTypeDto.ClientType,
+                ActiveCount = clientTypeDto.ActiveCount
+            });
+        }
+
         // Update Libraries
         existingRecord.Libraries ??= new List<LibraryStat>();
         existingRecord.Libraries.Clear();
@@ -208,6 +226,22 @@ public class StatsV3Controller : BaseApiController
                 TotalPagesRead = userDto.TotalPagesRead,
                 TotalWordsRead = userDto.TotalWordsRead,
                 UserId = userDto.UserId,
+                KoboCreateOnDeckCollection = userDto.KoboCreateOnDeckCollection,
+                KoboForwardToStore = userDto.KoboForwardToStore,
+                KoboDevices = (userDto.KoboDevices ?? []).Select(k => new KoboDeviceStat
+                {
+                    Model = k.Model,
+                    Preset = k.Preset,
+                    IsGreyscale = k.IsGreyscale,
+                    Quality = k.Quality,
+                    AutoContrast = k.AutoContrast,
+                    BlackLevel = k.BlackLevel,
+                    CropMargins = k.CropMargins,
+                    Spreads = k.Spreads,
+                    GammaSet = k.GammaSet,
+                    Upscale = k.Upscale,
+                    ReadingDirectionOverride = k.ReadingDirectionOverride
+                }).ToList(),
             });
         }
 

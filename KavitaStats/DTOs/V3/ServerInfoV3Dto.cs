@@ -123,6 +123,34 @@ public class ServerInfoV3Dto
     /// </summary>
     public bool? EnableFolderWatching { get; set; }
     /// <summary>
+    /// Is kepubify turned on in settings
+    /// </summary>
+    public bool? KepubifyEnabled { get; set; }
+    /// <summary>
+    /// The kepubify binary in use: shipped with Kavita or a custom path
+    /// </summary>
+    public KepubifySource? KepubifySource { get; set; }
+    /// <summary>
+    /// Why kepubify is off. Null when it works, or the startup check has not finished
+    /// </summary>
+    public KepubifyOffReason? KepubifyOffReason { get; set; }
+    /// <summary>
+    /// Kobo devices across all users. Null from a Kavita that does not send Kobo stats
+    /// </summary>
+    public int? KoboDeviceCount { get; set; }
+    /// <summary>
+    /// The admin turned off Kobo image processing for every device
+    /// </summary>
+    public bool? KoboImageProcessingDisabled { get; set; }
+    /// <summary>
+    /// The admin's default Kobo image steps differ from Kavita's built-in ones
+    /// </summary>
+    public bool? KoboDefaultsChanged { get; set; }
+    /// <summary>
+    /// Active client devices per type, seen in the last 30 days. Null from a Kavita that does not send them
+    /// </summary>
+    public IList<ClientDeviceTypeStatV3>? ClientDeviceTypes { get; set; }
+    /// <summary>
     /// The encoding the server is using to save media
     /// </summary>
     public EncodeFormat EncodeMediaAs { get; set; }
