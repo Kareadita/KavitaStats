@@ -110,5 +110,16 @@ public class UserStatV3
     /// </summary>
     public string? UserId { get; set; }
 
-
+    /// <summary>
+    /// The user's Kobos. Null from a Kavita that does not send them, empty when the user has none
+    /// </summary>
+    public IList<KoboDeviceStatV3>? KoboDevices { get; set; }
+    /// <summary>
+    /// Sync On Deck to the Kobo as a tag. Null for users without a Kobo
+    /// </summary>
+    public bool? KoboCreateOnDeckCollection { get; set; }
+    /// <summary>
+    /// Forward unknown requests to the Kobo store. Null for users without a Kobo
+    /// </summary>
+    public bool? KoboForwardToStore { get; set; }
 }

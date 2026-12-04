@@ -26,6 +26,8 @@ public sealed class DataContextV3 : DbContext
     public DbSet<KavitaPlusPeriod> KavitaPlusPeriod { get; set; }
     public DbSet<SnapshotVersionCount> SnapshotVersionCount { get; set; }
     public DbSet<MediaErrorStat> MediaErrorStat { get; set; }
+    public DbSet<KoboDeviceStat> KoboDeviceStat { get; set; }
+    public DbSet<ClientDeviceTypeStat> ClientDeviceTypeStat { get; set; }
 
     public DataContextV3(DbContextOptions options) : base(options)
     {
@@ -69,6 +71,18 @@ public sealed class DataContextV3 : DbContext
             .HasOne(e => e.ServerStat)
             .WithMany(s => s.MediaErrors)
             .HasForeignKey(e => e.ServerStatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<ClientDeviceTypeStat>()
+            .HasOne(c => c.ServerStat)
+            .WithMany(s => s.ClientDeviceTypes)
+            .HasForeignKey(c => c.ServerStatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<KoboDeviceStat>()
+            .HasOne(k => k.UserStat)
+            .WithMany(u => u.KoboDevices)
+            .HasForeignKey(k => k.UserStatId)
             .OnDelete(DeleteBehavior.Cascade);
 
         // No navigation on HistoricalSnapshot: get_overview returns the entity as is

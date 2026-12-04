@@ -35,5 +35,9 @@ public class HistoricalSnapshot
     public int? OptedOutInstalls { get; set; }
     public int? ActiveUsers { get; set; }
     public int? InstallsWithContent { get; set; }
+    /// <summary>
+    /// Active installs with at least one Kobo syncing
+    /// </summary>
+    public int? KoboSyncInstalls { get; set; }
 
 }

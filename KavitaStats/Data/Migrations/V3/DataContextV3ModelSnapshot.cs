@@ -44,6 +44,9 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<int?>("InstallsWithContent")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("KoboSyncInstalls")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int?>("NewInstalls")
                         .HasColumnType("INTEGER");
 
@@ -84,6 +87,28 @@ namespace KavitaStats.Data.Migrations.V3
                     b.HasIndex("HistoricalSnapshotId");
 
                     b.ToTable("SnapshotVersionCount");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.ClientDeviceTypeStat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ActiveCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ClientType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ServerStatId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServerStatId");
+
+                    b.ToTable("ClientDeviceTypeStat");
                 });
 
             modelBuilder.Entity("KavitaStats.Entities.V3.InstallLifecycle", b =>
@@ -156,6 +181,55 @@ namespace KavitaStats.Data.Migrations.V3
                     b.HasIndex("InstallLifecycleId");
 
                     b.ToTable("KavitaPlusPeriod");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.KoboDeviceStat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("AutoContrast")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("BlackLevel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CropMargins")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("GammaSet")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsGreyscale")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Model")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Preset")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Quality")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ReadingDirectionOverride")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Spreads")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Upscale")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserStatId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserStatId");
+
+                    b.ToTable("KoboDeviceStat");
                 });
 
             modelBuilder.Entity("KavitaStats.Entities.V3.LibraryStat", b =>
@@ -314,6 +388,24 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<string>("KavitaVersion")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool?>("KepubifyEnabled")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("KepubifyOffReason")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("KepubifySource")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("KoboDefaultsChanged")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("KoboDeviceCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("KoboImageProcessingDisabled")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("LastModified")
                         .HasColumnType("TEXT");
 
@@ -456,6 +548,12 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<bool>("IsSharingReviews")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool?>("KoboCreateOnDeckCollection")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("KoboForwardToStore")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("LastLogin")
                         .HasColumnType("TEXT");
 
@@ -514,6 +612,17 @@ namespace KavitaStats.Data.Migrations.V3
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("KavitaStats.Entities.V3.ClientDeviceTypeStat", b =>
+                {
+                    b.HasOne("KavitaStats.Entities.V3.ServerStat", "ServerStat")
+                        .WithMany("ClientDeviceTypes")
+                        .HasForeignKey("ServerStatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServerStat");
+                });
+
             modelBuilder.Entity("KavitaStats.Entities.V3.KavitaPlusPeriod", b =>
                 {
                     b.HasOne("KavitaStats.Entities.V3.InstallLifecycle", "InstallLifecycle")
@@ -523,6 +632,17 @@ namespace KavitaStats.Data.Migrations.V3
                         .IsRequired();
 
                     b.Navigation("InstallLifecycle");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.KoboDeviceStat", b =>
+                {
+                    b.HasOne("KavitaStats.Entities.V3.UserStat", "UserStat")
+                        .WithMany("KoboDevices")
+                        .HasForeignKey("UserStatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserStat");
                 });
 
             modelBuilder.Entity("KavitaStats.Entities.V3.LibraryStat", b =>
@@ -587,6 +707,8 @@ namespace KavitaStats.Data.Migrations.V3
 
             modelBuilder.Entity("KavitaStats.Entities.V3.ServerStat", b =>
                 {
+                    b.Navigation("ClientDeviceTypes");
+
                     b.Navigation("Libraries");
 
                     b.Navigation("MediaErrors");
@@ -599,6 +721,8 @@ namespace KavitaStats.Data.Migrations.V3
             modelBuilder.Entity("KavitaStats.Entities.V3.UserStat", b =>
                 {
                     b.Navigation("AgeRestriction");
+
+                    b.Navigation("KoboDevices");
                 });
 #pragma warning restore 612, 618
         }

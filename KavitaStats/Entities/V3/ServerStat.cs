@@ -53,6 +53,21 @@ public class ServerStat : IHasDate
     /// Sum of <see cref="MediaErrors"/> counts, null when the Kavita version does not send media errors
     /// </summary>
     public int? TotalMediaErrors { get; set; }
+    /// <summary>
+    /// Kobo devices across all users, null when the Kavita version does not send Kobo stats
+    /// </summary>
+    public int? KoboDeviceCount { get; set; }
+    public bool? KoboImageProcessingDisabled { get; set; }
+    /// <summary>
+    /// The admin's default Kobo image steps differ from Kavita's built-in ones
+    /// </summary>
+    public bool? KoboDefaultsChanged { get; set; }
+    public bool? KepubifyEnabled { get; set; }
+    public KepubifySource? KepubifySource { get; set; }
+    /// <summary>
+    /// Null when kepubify is working, or the Kavita version does not send it
+    /// </summary>
+    public KepubifyOffReason? KepubifyOffReason { get; set; }
 
     public DateTime Created { get; set; }
     public DateTime LastModified { get; set; }
@@ -61,5 +76,6 @@ public class ServerStat : IHasDate
     public ICollection<RelationshipStat> Relationships { get; set; }
     public ICollection<UserStat> Users { get; set; }
     public ICollection<MediaErrorStat> MediaErrors { get; set; }
-    
+    public ICollection<ClientDeviceTypeStat> ClientDeviceTypes { get; set; }
+
 }

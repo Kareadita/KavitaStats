@@ -61,7 +61,20 @@ public class StatsV3ControllerTests : AbstractDbTest
         var server = await context.ServerStat
             .Include(s => s.Libraries)
             .Include(s => s.MediaErrors)
+            .Include(s => s.ClientDeviceTypes)
+            .Include(s => s.Users).ThenInclude(u => u.KoboDevices)
             .SingleAsync(s => s.InstallId == InstallId);
+        Assert.Null(server.KoboDeviceCount);
+        Assert.Null(server.KoboImageProcessingDisabled);
+        Assert.Null(server.KoboDefaultsChanged);
+        Assert.Null(server.KepubifyEnabled);
+        Assert.Null(server.KepubifySource);
+        Assert.Null(server.KepubifyOffReason);
+        Assert.Empty(server.ClientDeviceTypes);
+        var user = Assert.Single(server.Users);
+        Assert.Empty(user.KoboDevices);
+        Assert.Null(user.KoboCreateOnDeckCollection);
+        Assert.Null(user.KoboForwardToStore);
         var stored = Assert.Single(server.Libraries);
         Assert.Null(stored.LastScanDurationMs);
         Assert.Null(stored.MultiFileEpubChapterCount);

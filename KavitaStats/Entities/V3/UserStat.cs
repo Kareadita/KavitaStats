@@ -55,8 +55,17 @@ public class UserStat
     /// An anonymous identifier for the social badges feature. This is the InstallId (which is malleable) and UserId from DB. 
     /// </summary>
     public string? UserId { get; set; }
-    
-    
+    /// <summary>
+    /// Null for users without a Kobo
+    /// </summary>
+    public bool? KoboCreateOnDeckCollection { get; set; }
+    /// <summary>
+    /// Null for users without a Kobo
+    /// </summary>
+    public bool? KoboForwardToStore { get; set; }
+
+    public ICollection<KoboDeviceStat> KoboDevices { get; set; }
+
     public int ServerStatId { get; set; }
     public virtual ServerStat ServerStat { get; set; }
 }
