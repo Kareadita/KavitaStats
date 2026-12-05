@@ -161,6 +161,7 @@ public class StatsV3Controller : BaseApiController
                 LastScanListMs = libraryDto.LastScanListMs,
                 LastScanWalkMs = libraryDto.LastScanWalkMs,
                 LastScanParseMs = libraryDto.LastScanParseMs,
+                LastScanOutcome = libraryDto.LastScanOutcome,
                 MultiFileEpubChapterCount = libraryDto.MultiFileEpubChapterCount
             });
         }

@@ -80,6 +80,7 @@ public class StatsV3ControllerTests : AbstractDbTest
         Assert.Null(stored.MultiFileEpubChapterCount);
         Assert.Null(stored.FolderWatchMode);
         Assert.Null(stored.FolderWatchMethod);
+        Assert.Null(stored.LastScanOutcome);
         Assert.Null(server.EnableFolderWatching);
         Assert.Null(server.TotalMediaErrors);
         Assert.Empty(server.MediaErrors);

@@ -271,6 +271,9 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<long?>("LastScanListMs")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("LastScanOutcome")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long?>("LastScanParseMs")
                         .HasColumnType("INTEGER");
 
