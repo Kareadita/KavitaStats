@@ -47,6 +47,8 @@ public class LibraryStatV3
     public long? LastScanListMs { get; set; }
     public long? LastScanWalkMs { get; set; }
     public long? LastScanParseMs { get; set; }
+    public ScanOutcome? LastScanOutcome { get; set; }
+    public bool? OnNetworkMount { get; set; }
     /// <remarks>Counted for https://github.com/Kareadita/Kavita/issues/5007</remarks>
     public int? MultiFileEpubChapterCount { get; set; }
 }

@@ -111,6 +111,28 @@ namespace KavitaStats.Data.Migrations.V3
                     b.ToTable("ClientDeviceTypeStat");
                 });
 
+            modelBuilder.Entity("KavitaStats.Entities.V3.ImageOriginStat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Origin")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ServerStatId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServerStatId");
+
+                    b.ToTable("ImageOriginStat");
+                });
+
             modelBuilder.Entity("KavitaStats.Entities.V3.InstallLifecycle", b =>
                 {
                     b.Property<int>("Id")
@@ -271,6 +293,9 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<long?>("LastScanListMs")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("LastScanOutcome")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long?>("LastScanParseMs")
                         .HasColumnType("INTEGER");
 
@@ -287,6 +312,9 @@ namespace KavitaStats.Data.Migrations.V3
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("NumberOfFolders")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool?>("OnNetworkMount")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("ServerStatId")
@@ -463,6 +491,9 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<int>("TotalGenres")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("TotalImages")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("TotalLibraries")
                         .HasColumnType("INTEGER");
 
@@ -623,6 +654,17 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Navigation("ServerStat");
                 });
 
+            modelBuilder.Entity("KavitaStats.Entities.V3.ImageOriginStat", b =>
+                {
+                    b.HasOne("KavitaStats.Entities.V3.ServerStat", "ServerStat")
+                        .WithMany("ImageOrigins")
+                        .HasForeignKey("ServerStatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServerStat");
+                });
+
             modelBuilder.Entity("KavitaStats.Entities.V3.KavitaPlusPeriod", b =>
                 {
                     b.HasOne("KavitaStats.Entities.V3.InstallLifecycle", "InstallLifecycle")
@@ -708,6 +750,8 @@ namespace KavitaStats.Data.Migrations.V3
             modelBuilder.Entity("KavitaStats.Entities.V3.ServerStat", b =>
                 {
                     b.Navigation("ClientDeviceTypes");
+
+                    b.Navigation("ImageOrigins");
 
                     b.Navigation("Libraries");
 

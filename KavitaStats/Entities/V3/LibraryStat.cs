@@ -31,6 +31,14 @@ public class LibraryStat
     public long? LastScanListMs { get; set; }
     public long? LastScanWalkMs { get; set; }
     public long? LastScanParseMs { get; set; }
+    /// <summary>
+    /// How the last library scan ended, aborted ones included; null when not reported or no library scan since the upgrade
+    /// </summary>
+    public ScanOutcome? LastScanOutcome { get; set; }
+    /// <summary>
+    /// Any root on network storage; null when not reported or the library's mounts were never detected
+    /// </summary>
+    public bool? OnNetworkMount { get; set; }
     /// <remarks>Counted for https://github.com/Kareadita/Kavita/issues/5007</remarks>
     public int? MultiFileEpubChapterCount { get; set; }
 
