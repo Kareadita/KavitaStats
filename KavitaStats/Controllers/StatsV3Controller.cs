@@ -61,6 +61,7 @@ public class StatsV3Controller : BaseApiController
             .Include(s => s.Relationships)
             .Include(s => s.Users)
             .Include(s => s.MediaErrors)
+            .Include(s => s.ImageOrigins)
             .Include(s => s.ClientDeviceTypes)
             .AsSplitQuery()
             .FirstOrDefaultAsync(s => s.InstallId == dto.InstallId);
@@ -162,6 +163,7 @@ public class StatsV3Controller : BaseApiController
                 LastScanWalkMs = libraryDto.LastScanWalkMs,
                 LastScanParseMs = libraryDto.LastScanParseMs,
                 LastScanOutcome = libraryDto.LastScanOutcome,
+                OnNetworkMount = libraryDto.OnNetworkMount,
                 MultiFileEpubChapterCount = libraryDto.MultiFileEpubChapterCount
             });
         }
@@ -176,6 +178,18 @@ public class StatsV3Controller : BaseApiController
                 Reason = mediaErrorDto.Reason,
                 Count = mediaErrorDto.Count,
                 DismissedCount = mediaErrorDto.DismissedCount
+            });
+        }
+
+        existingRecord.TotalImages = dto.ImageOrigins?.Sum(o => o.Count);
+        existingRecord.ImageOrigins ??= new List<ImageOriginStat>();
+        existingRecord.ImageOrigins.Clear();
+        foreach (var originDto in dto.ImageOrigins ?? [])
+        {
+            existingRecord.ImageOrigins.Add(new ImageOriginStat
+            {
+                Origin = originDto.Origin,
+                Count = originDto.Count
             });
         }
         

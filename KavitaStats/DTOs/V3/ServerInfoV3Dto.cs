@@ -111,6 +111,10 @@ public class ServerInfoV3Dto
     /// Media errors by reason. Null from a Kavita that does not send them, empty when there are none
     /// </summary>
     public IList<MediaErrorStatV3>? MediaErrors { get; set; }
+    /// <summary>
+    /// Stored images by origin. Null from a Kavita that does not send them
+    /// </summary>
+    public IList<ImageOriginStatV3>? ImageOrigins { get; set; }
     #endregion
 
     #region Server

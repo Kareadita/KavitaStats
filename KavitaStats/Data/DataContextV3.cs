@@ -26,6 +26,7 @@ public sealed class DataContextV3 : DbContext
     public DbSet<KavitaPlusPeriod> KavitaPlusPeriod { get; set; }
     public DbSet<SnapshotVersionCount> SnapshotVersionCount { get; set; }
     public DbSet<MediaErrorStat> MediaErrorStat { get; set; }
+    public DbSet<ImageOriginStat> ImageOriginStat { get; set; }
     public DbSet<KoboDeviceStat> KoboDeviceStat { get; set; }
     public DbSet<ClientDeviceTypeStat> ClientDeviceTypeStat { get; set; }
 
@@ -70,6 +71,12 @@ public sealed class DataContextV3 : DbContext
         builder.Entity<MediaErrorStat>()
             .HasOne(e => e.ServerStat)
             .WithMany(s => s.MediaErrors)
+            .HasForeignKey(e => e.ServerStatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<ImageOriginStat>()
+            .HasOne(e => e.ServerStat)
+            .WithMany(s => s.ImageOrigins)
             .HasForeignKey(e => e.ServerStatId)
             .OnDelete(DeleteBehavior.Cascade);
 

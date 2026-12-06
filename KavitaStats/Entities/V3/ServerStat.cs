@@ -54,6 +54,10 @@ public class ServerStat : IHasDate
     /// </summary>
     public int? TotalMediaErrors { get; set; }
     /// <summary>
+    /// Sum of <see cref="ImageOrigins"/> counts, null when the Kavita version does not send image origins
+    /// </summary>
+    public int? TotalImages { get; set; }
+    /// <summary>
     /// Kobo devices across all users, null when the Kavita version does not send Kobo stats
     /// </summary>
     public int? KoboDeviceCount { get; set; }
@@ -76,6 +80,7 @@ public class ServerStat : IHasDate
     public ICollection<RelationshipStat> Relationships { get; set; }
     public ICollection<UserStat> Users { get; set; }
     public ICollection<MediaErrorStat> MediaErrors { get; set; }
+    public ICollection<ImageOriginStat> ImageOrigins { get; set; }
     public ICollection<ClientDeviceTypeStat> ClientDeviceTypes { get; set; }
 
 }

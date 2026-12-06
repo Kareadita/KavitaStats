@@ -61,6 +61,7 @@ public class StatsV3ControllerTests : AbstractDbTest
         var server = await context.ServerStat
             .Include(s => s.Libraries)
             .Include(s => s.MediaErrors)
+            .Include(s => s.ImageOrigins)
             .Include(s => s.ClientDeviceTypes)
             .Include(s => s.Users).ThenInclude(u => u.KoboDevices)
             .SingleAsync(s => s.InstallId == InstallId);
@@ -81,16 +82,22 @@ public class StatsV3ControllerTests : AbstractDbTest
         Assert.Null(stored.FolderWatchMode);
         Assert.Null(stored.FolderWatchMethod);
         Assert.Null(stored.LastScanOutcome);
+        Assert.Null(stored.OnNetworkMount);
         Assert.Null(server.EnableFolderWatching);
         Assert.Null(server.TotalMediaErrors);
         Assert.Empty(server.MediaErrors);
+        Assert.Null(server.TotalImages);
+        Assert.Empty(server.ImageOrigins);
         Assert.False(server.UsingRestrictedProfiles);
 
         var dto = Payload();
         dto.MediaErrors = [];
+        dto.ImageOrigins = [];
         await CreateController(context).AddOrUpdateInstance(dto);
 
         context.ChangeTracker.Clear();
-        Assert.Equal(0, (await context.ServerStat.SingleAsync(s => s.InstallId == InstallId)).TotalMediaErrors);
+        var updated = await context.ServerStat.SingleAsync(s => s.InstallId == InstallId);
+        Assert.Equal(0, updated.TotalMediaErrors);
+        Assert.Equal(0, updated.TotalImages);
     }
 }
