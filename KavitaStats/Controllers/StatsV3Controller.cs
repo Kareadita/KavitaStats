@@ -88,6 +88,8 @@ public class StatsV3Controller : BaseApiController
         existingRecord.InitialInstallDate =
             dto.InitialInstallDate < KavitaFirstReleaseDate ? null : dto.InitialInstallDate;
         existingRecord.NumOfCores = dto.NumOfCores;
+        existingRecord.CpuArchitecture = dto.CpuArchitecture;
+        existingRecord.X64InstructionLevel = dto.X64InstructionLevel;
         existingRecord.OsLocale = dto.OsLocale;
         existingRecord.TimeToPingKavitaStatsApi = dto.TimeToPingKavitaStatsApi;
         

@@ -25,6 +25,8 @@ public class ServerStat : IHasDate
     /// </summary>
     public DateTime? InitialInstallDate { get; set; }
     public int NumOfCores { get; set; }
+    public CpuArchitecture? CpuArchitecture { get; set; }
+    public X64InstructionLevel? X64InstructionLevel { get; set; }
     public string OsLocale { get; set; }
     public long TimeToOpeCbzMs { get; set; }
     public long TimeToOpenCbzPages { get; set; }

@@ -39,6 +39,14 @@ public class ServerInfoV3Dto
     /// </summary>
     public int NumOfCores { get; set; }
     /// <summary>
+    /// Architecture of the Kavita process, which can differ from the host under emulation. Null from older Kavita
+    /// </summary>
+    public CpuArchitecture? CpuArchitecture { get; set; }
+    /// <summary>
+    /// Highest x86-64 microarchitecture level the CPU supports. Null when not x86/x64, or from older Kavita
+    /// </summary>
+    public X64InstructionLevel? X64InstructionLevel { get; set; }
+    /// <summary>
     /// OS locale on the instance
     /// </summary>
     public string OsLocale { get; set; }
