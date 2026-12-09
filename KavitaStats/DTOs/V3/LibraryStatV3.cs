@@ -51,4 +51,17 @@ public class LibraryStatV3
     public bool? OnNetworkMount { get; set; }
     /// <remarks>Counted for https://github.com/Kareadita/Kavita/issues/5007</remarks>
     public int? MultiFileEpubChapterCount { get; set; }
+    /// <summary>
+    /// The four match counts are null when the library does not allow Kavita+ matching
+    /// </summary>
+    public int? SeriesMatched { get; set; }
+    public int? SeriesNotMatched { get; set; }
+    public int? SeriesMatchFailed { get; set; }
+    public int? SeriesMatchOptedOut { get; set; }
+    /// <summary>
+    /// The three shape counts are null for libraries that are not Comic or ComicVine
+    /// </summary>
+    public int? ComicSeriesVolumesOnly { get; set; }
+    public int? ComicSeriesIssuesOnly { get; set; }
+    public int? ComicSeriesVolumesAndIssues { get; set; }
 }

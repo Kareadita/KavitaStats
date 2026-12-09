@@ -111,6 +111,31 @@ namespace KavitaStats.Data.Migrations.V3
                     b.ToTable("ClientDeviceTypeStat");
                 });
 
+            modelBuilder.Entity("KavitaStats.Entities.V3.CollectionSourceStat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MissingSeriesCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserStatId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserStatId");
+
+                    b.ToTable("CollectionSourceStat");
+                });
+
             modelBuilder.Entity("KavitaStats.Entities.V3.ImageOriginStat", b =>
                 {
                     b.Property<int>("Id")
@@ -169,6 +194,28 @@ namespace KavitaStats.Data.Migrations.V3
                         .IsUnique();
 
                     b.ToTable("InstallLifecycle");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.KavitaPlusFailureStat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Category")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ServerStatId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServerStatId");
+
+                    b.ToTable("KavitaPlusFailureStat");
                 });
 
             modelBuilder.Entity("KavitaStats.Entities.V3.KavitaPlusPeriod", b =>
@@ -260,6 +307,15 @@ namespace KavitaStats.Data.Migrations.V3
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("ComicSeriesIssuesOnly")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ComicSeriesVolumesAndIssues")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ComicSeriesVolumesOnly")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("CreateCollectionsFromMetadata")
                         .HasColumnType("INTEGER");
 
@@ -317,6 +373,18 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<bool?>("OnNetworkMount")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("SeriesMatchFailed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SeriesMatchOptedOut")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SeriesMatched")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SeriesNotMatched")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("ServerStatId")
                         .HasColumnType("INTEGER");
 
@@ -331,6 +399,28 @@ namespace KavitaStats.Data.Migrations.V3
                     b.HasIndex("ServerStatId");
 
                     b.ToTable("LibraryStat");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.MatchProviderStat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Provider")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ServerStatId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServerStatId");
+
+                    b.ToTable("MatchProviderStat");
                 });
 
             modelBuilder.Entity("KavitaStats.Entities.V3.MediaErrorStat", b =>
@@ -356,6 +446,28 @@ namespace KavitaStats.Data.Migrations.V3
                     b.HasIndex("ServerStatId");
 
                     b.ToTable("MediaErrorStat");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.ReadingListProviderStat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Provider")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserStatId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserStatId");
+
+                    b.ToTable("ReadingListProviderStat");
                 });
 
             modelBuilder.Entity("KavitaStats.Entities.V3.RelationshipStat", b =>
@@ -387,6 +499,9 @@ namespace KavitaStats.Data.Migrations.V3
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ActiveKavitaPlusSubscription")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("CpuArchitecture")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("Created")
@@ -476,6 +591,12 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Property<string>("OsLocale")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("ScrobbleBacklogCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ScrobbleBacklogOldestDays")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long>("TimeToOpeCbzMs")
                         .HasColumnType("INTEGER");
 
@@ -507,6 +628,9 @@ namespace KavitaStats.Data.Migrations.V3
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("UsingRestrictedProfiles")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("X64InstructionLevel")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
@@ -654,10 +778,32 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Navigation("ServerStat");
                 });
 
+            modelBuilder.Entity("KavitaStats.Entities.V3.CollectionSourceStat", b =>
+                {
+                    b.HasOne("KavitaStats.Entities.V3.UserStat", "UserStat")
+                        .WithMany("CollectionSources")
+                        .HasForeignKey("UserStatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserStat");
+                });
+
             modelBuilder.Entity("KavitaStats.Entities.V3.ImageOriginStat", b =>
                 {
                     b.HasOne("KavitaStats.Entities.V3.ServerStat", "ServerStat")
                         .WithMany("ImageOrigins")
+                        .HasForeignKey("ServerStatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServerStat");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.KavitaPlusFailureStat", b =>
+                {
+                    b.HasOne("KavitaStats.Entities.V3.ServerStat", "ServerStat")
+                        .WithMany("KavitaPlusFailures")
                         .HasForeignKey("ServerStatId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -698,6 +844,17 @@ namespace KavitaStats.Data.Migrations.V3
                     b.Navigation("ServerStat");
                 });
 
+            modelBuilder.Entity("KavitaStats.Entities.V3.MatchProviderStat", b =>
+                {
+                    b.HasOne("KavitaStats.Entities.V3.ServerStat", "ServerStat")
+                        .WithMany("MatchProviders")
+                        .HasForeignKey("ServerStatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ServerStat");
+                });
+
             modelBuilder.Entity("KavitaStats.Entities.V3.MediaErrorStat", b =>
                 {
                     b.HasOne("KavitaStats.Entities.V3.ServerStat", "ServerStat")
@@ -707,6 +864,17 @@ namespace KavitaStats.Data.Migrations.V3
                         .IsRequired();
 
                     b.Navigation("ServerStat");
+                });
+
+            modelBuilder.Entity("KavitaStats.Entities.V3.ReadingListProviderStat", b =>
+                {
+                    b.HasOne("KavitaStats.Entities.V3.UserStat", "UserStat")
+                        .WithMany("ReadingListProviders")
+                        .HasForeignKey("UserStatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserStat");
                 });
 
             modelBuilder.Entity("KavitaStats.Entities.V3.RelationshipStat", b =>
@@ -753,7 +921,11 @@ namespace KavitaStats.Data.Migrations.V3
 
                     b.Navigation("ImageOrigins");
 
+                    b.Navigation("KavitaPlusFailures");
+
                     b.Navigation("Libraries");
+
+                    b.Navigation("MatchProviders");
 
                     b.Navigation("MediaErrors");
 
@@ -766,7 +938,11 @@ namespace KavitaStats.Data.Migrations.V3
                 {
                     b.Navigation("AgeRestriction");
 
+                    b.Navigation("CollectionSources");
+
                     b.Navigation("KoboDevices");
+
+                    b.Navigation("ReadingListProviders");
                 });
 #pragma warning restore 612, 618
         }
