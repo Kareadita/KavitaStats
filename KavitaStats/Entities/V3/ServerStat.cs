@@ -74,6 +74,14 @@ public class ServerStat : IHasDate
     /// Null when kepubify is working, or the Kavita version does not send it
     /// </summary>
     public KepubifyOffReason? KepubifyOffReason { get; set; }
+    /// <summary>
+    /// Unprocessed scrobble events, null when the Kavita version does not send it
+    /// </summary>
+    public int? ScrobbleBacklogCount { get; set; }
+    /// <summary>
+    /// Age in days of the oldest unprocessed scrobble event, null when there is none
+    /// </summary>
+    public int? ScrobbleBacklogOldestDays { get; set; }
 
     public DateTime Created { get; set; }
     public DateTime LastModified { get; set; }
@@ -84,5 +92,7 @@ public class ServerStat : IHasDate
     public ICollection<MediaErrorStat> MediaErrors { get; set; }
     public ICollection<ImageOriginStat> ImageOrigins { get; set; }
     public ICollection<ClientDeviceTypeStat> ClientDeviceTypes { get; set; }
+    public ICollection<MatchProviderStat> MatchProviders { get; set; }
+    public ICollection<KavitaPlusFailureStat> KavitaPlusFailures { get; set; }
 
 }

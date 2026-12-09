@@ -63,6 +63,8 @@ public class StatsV3Controller : BaseApiController
             .Include(s => s.MediaErrors)
             .Include(s => s.ImageOrigins)
             .Include(s => s.ClientDeviceTypes)
+            .Include(s => s.MatchProviders)
+            .Include(s => s.KavitaPlusFailures)
             .AsSplitQuery()
             .FirstOrDefaultAsync(s => s.InstallId == dto.InstallId);
         
@@ -139,6 +141,31 @@ public class StatsV3Controller : BaseApiController
             });
         }
 
+        existingRecord.ScrobbleBacklogCount = dto.ScrobbleBacklogCount;
+        existingRecord.ScrobbleBacklogOldestDays = dto.ScrobbleBacklogOldestDays;
+
+        existingRecord.MatchProviders ??= new List<MatchProviderStat>();
+        existingRecord.MatchProviders.Clear();
+        foreach (var matchDto in dto.MatchProviders ?? [])
+        {
+            existingRecord.MatchProviders.Add(new MatchProviderStat
+            {
+                Provider = matchDto.Provider,
+                Count = matchDto.Count
+            });
+        }
+
+        existingRecord.KavitaPlusFailures ??= new List<KavitaPlusFailureStat>();
+        existingRecord.KavitaPlusFailures.Clear();
+        foreach (var failureDto in dto.KavitaPlusFailures ?? [])
+        {
+            existingRecord.KavitaPlusFailures.Add(new KavitaPlusFailureStat
+            {
+                Category = failureDto.Category,
+                Count = failureDto.Count
+            });
+        }
+
         // Update Libraries
         existingRecord.Libraries ??= new List<LibraryStat>();
         existingRecord.Libraries.Clear();
@@ -166,7 +193,14 @@ public class StatsV3Controller : BaseApiController
                 LastScanParseMs = libraryDto.LastScanParseMs,
                 LastScanOutcome = libraryDto.LastScanOutcome,
                 OnNetworkMount = libraryDto.OnNetworkMount,
-                MultiFileEpubChapterCount = libraryDto.MultiFileEpubChapterCount
+                MultiFileEpubChapterCount = libraryDto.MultiFileEpubChapterCount,
+                SeriesMatched = libraryDto.SeriesMatched,
+                SeriesNotMatched = libraryDto.SeriesNotMatched,
+                SeriesMatchFailed = libraryDto.SeriesMatchFailed,
+                SeriesMatchOptedOut = libraryDto.SeriesMatchOptedOut,
+                ComicSeriesVolumesOnly = libraryDto.ComicSeriesVolumesOnly,
+                ComicSeriesIssuesOnly = libraryDto.ComicSeriesIssuesOnly,
+                ComicSeriesVolumesAndIssues = libraryDto.ComicSeriesVolumesAndIssues
             });
         }
 
@@ -258,6 +292,17 @@ public class StatsV3Controller : BaseApiController
                     GammaSet = k.GammaSet,
                     Upscale = k.Upscale,
                     ReadingDirectionOverride = k.ReadingDirectionOverride
+                }).ToList(),
+                CollectionSources = (userDto.CollectionSources ?? []).Select(c => new CollectionSourceStat
+                {
+                    Source = c.Source,
+                    Count = c.Count,
+                    MissingSeriesCount = c.MissingSeriesCount
+                }).ToList(),
+                ReadingListProviders = (userDto.ReadingListProviders ?? []).Select(r => new ReadingListProviderStat
+                {
+                    Provider = r.Provider,
+                    Count = r.Count
                 }).ToList(),
             });
         }

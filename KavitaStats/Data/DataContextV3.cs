@@ -29,6 +29,10 @@ public sealed class DataContextV3 : DbContext
     public DbSet<ImageOriginStat> ImageOriginStat { get; set; }
     public DbSet<KoboDeviceStat> KoboDeviceStat { get; set; }
     public DbSet<ClientDeviceTypeStat> ClientDeviceTypeStat { get; set; }
+    public DbSet<MatchProviderStat> MatchProviderStat { get; set; }
+    public DbSet<KavitaPlusFailureStat> KavitaPlusFailureStat { get; set; }
+    public DbSet<CollectionSourceStat> CollectionSourceStat { get; set; }
+    public DbSet<ReadingListProviderStat> ReadingListProviderStat { get; set; }
 
     public DataContextV3(DbContextOptions options) : base(options)
     {
@@ -90,6 +94,30 @@ public sealed class DataContextV3 : DbContext
             .HasOne(k => k.UserStat)
             .WithMany(u => u.KoboDevices)
             .HasForeignKey(k => k.UserStatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<MatchProviderStat>()
+            .HasOne(m => m.ServerStat)
+            .WithMany(s => s.MatchProviders)
+            .HasForeignKey(m => m.ServerStatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<KavitaPlusFailureStat>()
+            .HasOne(f => f.ServerStat)
+            .WithMany(s => s.KavitaPlusFailures)
+            .HasForeignKey(f => f.ServerStatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<CollectionSourceStat>()
+            .HasOne(c => c.UserStat)
+            .WithMany(u => u.CollectionSources)
+            .HasForeignKey(c => c.UserStatId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<ReadingListProviderStat>()
+            .HasOne(r => r.UserStat)
+            .WithMany(u => u.ReadingListProviders)
+            .HasForeignKey(r => r.UserStatId)
             .OnDelete(DeleteBehavior.Cascade);
 
         // No navigation on HistoricalSnapshot: get_overview returns the entity as is

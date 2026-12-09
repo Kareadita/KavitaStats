@@ -65,6 +65,8 @@ public class UserStat
     public bool? KoboForwardToStore { get; set; }
 
     public ICollection<KoboDeviceStat> KoboDevices { get; set; }
+    public ICollection<CollectionSourceStat> CollectionSources { get; set; }
+    public ICollection<ReadingListProviderStat> ReadingListProviders { get; set; }
 
     public int ServerStatId { get; set; }
     public virtual ServerStat ServerStat { get; set; }
