@@ -1,0 +1,22 @@
+name: Release Workflow
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+  pull-requests: read
+  packages: read
+
+jobs:
+  run-release-tool:
+    if: github.repository == 'Kareadita/KavitaStats'
+    uses: Kareadita/GitHubActions/.github/workflows/release-tools.base.yml@c0abbaa93650d253f8c204dbec7587a5fc191041 # main
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
+    with:
+      config-path: release.yml
+      dockerhub-username: "jvmilazz0"
+      uses-docker: true
+      tool-version: "0.0.13"
