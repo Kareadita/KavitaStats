@@ -1,29 +1,34 @@
-FROM ubuntu:focal AS copytask
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 
-ARG TARGETPLATFORM
+ARG TARGETARCH
+WORKDIR /src
 
-#Moves the files over
-RUN mkdir /files
-COPY _output/*.tar.gz /files/
-COPY copy_runtime.sh /copy_runtime.sh
-RUN /copy_runtime.sh
+COPY global.json ./
+COPY KavitaStats/KavitaStats.csproj KavitaStats/
+RUN dotnet restore KavitaStats/KavitaStats.csproj -a $TARGETARCH
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+COPY KavitaStats/ KavitaStats/
+COPY LICENSE /app/LICENSE.txt
+RUN dotnet publish KavitaStats/KavitaStats.csproj -c Release -a $TARGETARCH --no-restore -o /app
 
-ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
-
-COPY --from=copytask /KavitaStats /app
-
-COPY entrypoint.sh /entrypoint.sh
-
-#Creates a temporary save of the config file
-RUN cp /app/config/appsettings.json /tmp/appsettings.json
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute
 
 RUN apt-get update && \
     apt-get install -y curl nano rsync && \
     rm -rf /var/lib/apt/lists/*
 
+COPY --from=build /app /app
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+#Creates a temporary save of the config file
+RUN cp /app/config/appsettings.json /tmp/appsettings.json
+
 EXPOSE 5001
 WORKDIR /app
+
+HEALTHCHECK --interval=30s --timeout=15s --start-period=30s --retries=3 CMD curl -fsS http://localhost:5001/api/health || exit 1
+
 ENTRYPOINT [ "/bin/bash" ]
 CMD [ "/entrypoint.sh" ]

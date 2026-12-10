@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/config/*.db*
+**/config/logs/
+**/config/backup*/
+.git/
+.idea/
+.github/
+claude
+_output/
+Application/
+Tests.Integration/
