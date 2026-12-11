@@ -9,7 +9,7 @@
         <Authors>KavitaStats</Authors>
         <Company>kavitareader.com</Company>
         <Product>KavitaStats</Product>
-        <AssemblyVersion>0.3.1</AssemblyVersion>
+        <AssemblyVersion>0.3.2</AssemblyVersion>
         <InvariantGlobalization>true</InvariantGlobalization>
         <LangVersion>latest</LangVersion>
         <Features>runtime-async=on</Features>
