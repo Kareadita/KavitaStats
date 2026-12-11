@@ -10,4 +10,4 @@ fi
 
 chmod +x /app/KavitaStats
 
-./KavitaStats
+exec ./KavitaStats

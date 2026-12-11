@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Kareadita/GitHubActions/main/Kavita.ReleaseTools.schema.json
+
+CsprojPath: "KavitaStats/KavitaStats.csproj"
+
+# Every PR merged into main is a release, whatever its branch name
+ParseReleaseTypes:
+  BranchRequirements:
+    Stable: { StartWiths: "", DoesNotContain: [] }
+
+VersionBump:
+  ComponentToBump: Build
+
+FlushGitChanges:
+  Files:
+    - "KavitaStats/KavitaStats.csproj"
+
+Docker:
+  Push: true
+  Platforms: ["linux/amd64", "linux/arm64", "linux/arm/v7"]
+  Images:
+    - "jvmilazz0/kavitastats"
+  Tags:
+    Stable: ["latest", "{Version}"]
