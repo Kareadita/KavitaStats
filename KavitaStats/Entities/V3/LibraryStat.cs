@@ -16,6 +16,10 @@ public class LibraryStat
     public bool CreateReadingListsFromMetadata { get; set; }
     public bool EnabledMetadata { get; set; }
     public LibraryType LibraryType { get; set; }
+    /// <summary>
+    /// The Kavita+ metadata provider set on the library, null when not reported
+    /// </summary>
+    public MetadataProvider? MetadataProvider { get; set; }
     public DateTime LastScanned { get; set; }
     public int NumberOfFolders { get; set; }
     public FolderWatchMode? FolderWatchMode { get; set; }

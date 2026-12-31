@@ -180,6 +180,7 @@ public class StatsV3Controller : BaseApiController
                 CreateCollectionsFromMetadata = libraryDto.CreateCollectionsFromMetadata,
                 CreateReadingListsFromMetadata = libraryDto.CreateReadingListsFromMetadata,
                 LibraryType = libraryDto.LibraryType,
+                MetadataProvider = libraryDto.MetadataProvider,
                 LastScanned = libraryDto.LastScanned,
                 NumberOfFolders = libraryDto.NumberOfFolders,
                 FileTypes = libraryDto.FileTypes.ToList(),

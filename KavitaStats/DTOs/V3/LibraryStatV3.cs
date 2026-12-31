@@ -31,6 +31,10 @@ public class LibraryStatV3
     /// Type of the Library
     /// </summary>
     public LibraryType LibraryType { get; set; }
+    /// <summary>
+    /// The Kavita+ metadata provider set on the library, null when not reported
+    /// </summary>
+    public MetadataProvider? MetadataProvider { get; set; }
     public List<FileTypeGroup> FileTypes { get; set; }
     /// <summary>
     /// Last time library was fully scanned
